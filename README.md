@@ -1,16 +1,15 @@
-## Hi there 👋
+<div align="center">
 
-<!--
-**qxyn/qxyn** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+# qxyn
 
-Here are some ideas to get you started:
+`live, laugh, die`
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+kepler-22b
+
+</div>
+
+---
+
+im very bad at what i do.
+
+<sub>#zleexy ;; profile co-written with frxst, who insists beauty counts as a feature</sub>
