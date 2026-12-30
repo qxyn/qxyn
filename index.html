@@ -49,26 +49,21 @@
   }
   .scene-words {
     position: absolute;
-    left: 6vmax;
-    top: calc(6vmax - 7vh);
-    font-size: min(10vw, 140px);
+    left: calc(2vw + 6vmax);
+    top: 6vmax;
+    font-size: min(7.6vw, 118px);
     font-weight: 700;
-    line-height: 1.04;
+    line-height: 1.06;
     letter-spacing: -.03em;
-    color: rgba(255,255,255,.09);
-    user-select: none;
-  }
-  .scene-words .row {
+    color: rgba(255,255,255,.10);
     white-space: nowrap;
-    width: max-content;
-    animation: row-scroll 42s linear infinite;
+    user-select: none;
+    animation: words-up 34s linear infinite;
     will-change: transform;
   }
-  .scene-words .row:nth-child(even) { animation-direction: reverse; }
-  .scene-words .row span { padding-right: .38em; }
-  @keyframes row-scroll {
-    from { transform: translateX(0); }
-    to { transform: translateX(-50%); }
+  @keyframes words-up {
+    from { transform: translateY(0); }
+    to { transform: translateY(-50%); }
   }
   .scene-figure {
     position: absolute;
@@ -191,10 +186,10 @@
     to { transform: translateX(-1vw); }
   }
   .scene-figure { right: -52vw; bottom: -10vh; height: 92vh; opacity: .9; }
-    .scene-words { font-size: 13vw; }
+    .scene-words { font-size: 11vw; }
   }
   @media (prefers-reduced-motion: reduce) {
-    .scene-words .row { animation: none; }
+    .scene-words { animation: none; }
     .glass, .pill .arr, .glass::after { transition: none; }
     .glass:active { transform: none; }
   }
@@ -208,7 +203,7 @@
 
 <div class="scene" id="scene" aria-hidden="true">
   <div class="scene-drift">
-    <div class="scene-words"><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div><div class="row"><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span><span>live, laugh, die</span></div></div>
+    <div class="scene-words"><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div><div>live, laugh, die</div></div>
     <img class="scene-figure" src="avatar.jpg" alt="">
   </div>
 </div>
