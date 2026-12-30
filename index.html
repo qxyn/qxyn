@@ -5,8 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>qxyn</title>
 <meta name="description" content="qxyn. live, laugh, die.">
-<meta name="theme-color" content="#0a0a0b">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23a31621'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="avatar.jpg">
 <!--
   links, edit here and in the anchors below:
   github    https://github.com/qxyn
@@ -16,7 +16,6 @@
 -->
 <style>
   :root {
-    --bg: #0a0a0b;
     --ink: #ece9e4;
     --muted: #8f8c86;
     --red: #a31621;
@@ -24,12 +23,12 @@
     --dy: 0px;
   }
   * { box-sizing: border-box; margin: 0; }
-  html { background: var(--bg); }
+  html { background: #000; }
   body {
     min-height: 100svh;
-    background: var(--bg);
+    background: #000;
     color: var(--ink);
-    font: 400 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font: 400 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
     -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
   }
@@ -40,10 +39,7 @@
     inset: 0;
     overflow: hidden;
     pointer-events: none;
-    background:
-      repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 76px),
-      repeating-linear-gradient(0deg, rgba(255,255,255,.032) 0 1px, transparent 1px 76px),
-      var(--bg);
+    background: #000;
   }
   .scene-drift {
     position: absolute;
@@ -51,148 +47,63 @@
     transform: translate3d(var(--dx), var(--dy), 0);
     will-change: transform;
   }
-  .scene-disc {
+  .scene-words {
     position: absolute;
-    width: 42vmin;
-    height: 42vmin;
-    right: 19vw;
-    top: 40vh;
-    border-radius: 50%;
-    background: #7d1017;
-  }
-  .scene-disc::after {
-    content: "";
-    position: absolute;
-    inset: 9%;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.35);
-  }
-  .scene-word {
-    position: absolute;
-    right: -2vw;
-    bottom: -3vh;
-    font-size: 32vw;
+    left: -3vw;
+    top: 43vh;
+    font-size: clamp(72px, 11vw, 150px);
     font-weight: 700;
-    line-height: .8;
-    letter-spacing: -.04em;
-    color: transparent;
-    -webkit-text-stroke: 1px rgba(255,255,255,.16);
+    line-height: .98;
+    letter-spacing: -.03em;
+    color: rgba(255,255,255,.11);
+    white-space: nowrap;
     user-select: none;
   }
-  .scene-line {
+  .scene-figure {
     position: absolute;
-    left: -10vw;
-    top: 84vh;
-    width: 120vw;
-    height: 1px;
-    background: rgba(255,255,255,.22);
-    transform: rotate(-7deg);
-    transform-origin: left center;
-  }
-  .scene-ring {
-    position: absolute;
-    width: 340px;
-    height: 340px;
-    right: 3vw;
-    top: -190px;
-    border-radius: 50%;
-    border: 1px solid rgba(255,255,255,.20);
-  }
-  .scene-line.red {
-    top: 87vh;
-    background: rgba(163,22,33,.85);
+    right: -6vw;
+    bottom: -12vh;
+    height: 108vh;
+    mix-blend-mode: screen;
+    user-select: none;
   }
 
   main {
     position: relative;
     z-index: 1;
-    max-width: 920px;
     min-height: 100svh;
-    margin: 0 auto;
-    padding: 28px clamp(20px, 5vw, 48px) 32px;
-    display: flex;
-    flex-direction: column;
+    padding: 16vh 6vw 40px;
   }
-  header {
-    position: sticky;
-    top: 20px;
-    z-index: 5;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-  }
-  .handle {
-    font-size: 17px;
-    font-weight: 650;
-    letter-spacing: -.01em;
-    color: var(--ink);
-    text-decoration: none;
-  }
-  .handle i {
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    margin-left: 7px;
-    border-radius: 50%;
-    background: var(--red);
-    vertical-align: 2px;
-  }
-  .where {
-    min-height: 44px;
-    padding: 10px 18px;
-    font-size: 13.5px;
-    color: var(--muted);
-    letter-spacing: .02em;
-  }
-  .where b { color: var(--ink); font-weight: 550; }
-
-  .core { margin-top: auto; padding-top: 18vh; }
   h1 {
-    font-size: clamp(64px, 13vw, 128px);
+    font-size: 30px;
     font-weight: 700;
-    line-height: .95;
-    letter-spacing: -.045em;
+    letter-spacing: -.02em;
   }
-  .line {
-    margin-top: 14px;
-    font-size: clamp(17px, 2.6vw, 21px);
-    color: var(--muted);
-  }
-  .line em { font-style: normal; color: var(--ink); }
-
+  .muted { color: var(--muted); }
+  .gap { margin-top: 26px; }
   nav.links {
-    margin-top: 42px;
+    margin-top: 34px;
     display: flex;
     flex-wrap: wrap;
-    gap: 12px;
+    gap: 10px;
+    max-width: 560px;
   }
   .pill {
-    min-height: 52px;
-    padding: 14px 22px;
-    font-size: 15.5px;
+    min-height: 48px;
+    padding: 12px 20px;
+    font-size: 15px;
     font-weight: 550;
     color: var(--ink);
     text-decoration: none;
   }
   .pill .arr {
-    margin-left: 9px;
+    margin-left: 8px;
     color: var(--muted);
     font-weight: 400;
-    transition: color .18s ease, transform .18s ease;
     display: inline-block;
+    transition: color .18s ease, transform .18s ease;
   }
   .pill:hover .arr { color: #e5484d; transform: translate(2px, -2px); }
-
-  footer {
-    margin-top: auto;
-    padding-top: 56px;
-    display: flex;
-    justify-content: space-between;
-    gap: 16px;
-    font-size: 13px;
-    color: var(--muted);
-  }
 
   .glass {
     position: relative;
@@ -201,14 +112,13 @@
     display: inline-flex;
     align-items: center;
     border-radius: 999px;
-    background: rgba(255,255,255,.055);
-    backdrop-filter: blur(3px) saturate(1.6);
-    -webkit-backdrop-filter: blur(3px) saturate(1.6);
+    background: rgba(255,255,255,.05);
+    backdrop-filter: blur(3px) saturate(1.5);
+    -webkit-backdrop-filter: blur(3px) saturate(1.5);
     box-shadow:
       inset 0 1px 0 rgba(255,255,255,.22),
       inset 0 -1px 0 rgba(255,255,255,.05),
-      inset 1px 0 0 rgba(255,255,255,.07),
-      0 14px 34px rgba(0,0,0,.42);
+      0 14px 34px rgba(0,0,0,.5);
     transition: transform .16s cubic-bezier(.34,1.56,.64,1);
     -webkit-tap-highlight-color: transparent;
   }
@@ -220,10 +130,10 @@
     border-radius: inherit;
     padding: 1px;
     background: linear-gradient(155deg,
-      rgba(255,255,255,.65) 0%,
-      rgba(255,255,255,.14) 34%,
+      rgba(255,255,255,.6) 0%,
+      rgba(255,255,255,.13) 34%,
       rgba(255,255,255,.03) 58%,
-      rgba(255,255,255,.30) 100%);
+      rgba(255,255,255,.28) 100%);
     -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
     -webkit-mask-composite: xor;
             mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
@@ -237,17 +147,14 @@
     z-index: 2;
     border-radius: inherit;
     background: radial-gradient(120px 60px at var(--mx, 50%) var(--my, 0%),
-      rgba(255,255,255,.16), rgba(255,255,255,0) 70%);
+      rgba(255,255,255,.15), rgba(255,255,255,0) 70%);
     opacity: 0;
     transition: opacity .2s ease;
     pointer-events: none;
   }
   .glass:hover::after, .glass:focus-visible::after { opacity: 1; }
   .glass:active { transform: scale(.98); }
-  .glass:focus-visible {
-    outline: 2px solid #e5484d;
-    outline-offset: 3px;
-  }
+  .glass:focus-visible { outline: 2px solid #e5484d; outline-offset: 3px; }
   .glass-label { position: relative; z-index: 4; }
   .clone {
     position: absolute;
@@ -264,27 +171,19 @@
     height: 100dvh;
   }
   html.clone-mode .clone { display: block; }
-  html.clone-mode .glass {
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
+  html.clone-mode .glass { backdrop-filter: none; -webkit-backdrop-filter: none; }
 
   @media (max-width: 560px) {
-    .core { padding-top: 12vh; }
-    .scene-disc { right: -16vw; top: 38vh; width: 64vmin; height: 64vmin; }
-    .scene-word { font-size: 52vw; bottom: -4vh; }
-    footer { padding-top: 44px; }
+    main { padding-top: 12vh; }
+    .scene-figure { right: -52vw; bottom: -10vh; height: 92vh; opacity: .9; }
+    .scene-words { top: 52vh; }
   }
   @media (prefers-reduced-motion: reduce) {
     .glass, .pill .arr, .glass::after { transition: none; }
     .glass:active { transform: none; }
   }
   @media (prefers-reduced-transparency: reduce) {
-    .glass {
-      background: #17181a;
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-    }
+    .glass { background: #17181a; backdrop-filter: none; -webkit-backdrop-filter: none; }
     .clone { display: none !important; }
   }
 </style>
@@ -293,45 +192,33 @@
 
 <div class="scene" id="scene" aria-hidden="true">
   <div class="scene-drift">
-    <div class="scene-ring"></div>
-    <div class="scene-disc"></div>
-    <div class="scene-line"></div>
-    <div class="scene-line red"></div>
-    <div class="scene-word">qxyn</div>
+    <div class="scene-words">live, laugh, die<br>live, laugh, die<br>live, laugh, die</div>
+    <img class="scene-figure" src="avatar.jpg" alt="">
   </div>
 </div>
 
 <main>
-  <header>
-    <a class="handle" href="./">qxyn<i aria-hidden="true"></i></a>
-    <span class="glass where" data-bevel="18" data-scale="18">
-      <span class="glass-label"><b>kepler-22b</b>&ensp;·&ensp;#zleexy</span>
-    </span>
-  </header>
+  <h1>qxyn</h1>
+  <p class="muted">live, laugh, die</p>
+  <p class="muted">kepler-22b</p>
+  <p class="gap muted">---</p>
+  <p>im very bad at what i do.</p>
+  <p class="muted">#zleexy</p>
 
-  <div class="core">
-    <h1>qxyn</h1>
-    <p class="line">live, laugh, <em>die.</em></p>
-
-    <nav class="links" aria-label="links">
-      <a class="glass pill" data-bevel="14" data-scale="15" href="https://github.com/qxyn">
-        <span class="glass-label">github<span class="arr" aria-hidden="true">↗</span></span>
-      </a>
-      <a class="glass pill" data-bevel="14" data-scale="15" href="https://codeberg.org/qxyn">
-        <span class="glass-label">codeberg<span class="arr" aria-hidden="true">↗</span></span>
-      </a>
-      <a class="glass pill" data-bevel="14" data-scale="15" href="https://vxtube.pages.dev">
-        <span class="glass-label">vxtube<span class="arr" aria-hidden="true">↗</span></span>
-      </a>
-      <a class="glass pill" data-bevel="14" data-scale="15" href="https://github.com/qxyn/xpire">
-        <span class="glass-label">xpire<span class="arr" aria-hidden="true">↗</span></span>
-      </a>
-    </nav>
-  </div>
-
-  <footer>
-    <span>qxyn.pages.dev</span>
-  </footer>
+  <nav class="links" aria-label="links">
+    <a class="glass pill" data-bevel="14" data-scale="15" href="https://github.com/qxyn">
+      <span class="glass-label">github<span class="arr" aria-hidden="true">↗</span></span>
+    </a>
+    <a class="glass pill" data-bevel="14" data-scale="15" href="https://codeberg.org/qxyn">
+      <span class="glass-label">codeberg<span class="arr" aria-hidden="true">↗</span></span>
+    </a>
+    <a class="glass pill" data-bevel="14" data-scale="15" href="https://vxtube.pages.dev">
+      <span class="glass-label">vxtube<span class="arr" aria-hidden="true">↗</span></span>
+    </a>
+    <a class="glass pill" data-bevel="14" data-scale="15" href="https://github.com/qxyn/xpire">
+      <span class="glass-label">xpire<span class="arr" aria-hidden="true">↗</span></span>
+    </a>
+  </nav>
 </main>
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
