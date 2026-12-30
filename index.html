@@ -1,0 +1,465 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>qxyn</title>
+<meta name="description" content="qxyn. live, laugh, die.">
+<meta name="theme-color" content="#0a0a0b">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230a0a0b'/%3E%3Ccircle cx='32' cy='32' r='15' fill='%23a31621'/%3E%3C/svg%3E">
+<!--
+  links, edit here and in the anchors below:
+  github    https://github.com/qxyn
+  codeberg  https://codeberg.org/qxyn
+  vxtube    https://vxtube.pages.dev
+  xpire     https://github.com/qxyn/xpire
+-->
+<style>
+  :root {
+    --bg: #0a0a0b;
+    --ink: #ece9e4;
+    --muted: #8f8c86;
+    --red: #a31621;
+    --dx: 0px;
+    --dy: 0px;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html { background: var(--bg); }
+  body {
+    min-height: 100svh;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.5 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+  ::selection { background: var(--red); color: #fff; }
+
+  .scene {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    background:
+      repeating-linear-gradient(90deg, rgba(255,255,255,.05) 0 1px, transparent 1px 76px),
+      repeating-linear-gradient(0deg, rgba(255,255,255,.032) 0 1px, transparent 1px 76px),
+      var(--bg);
+  }
+  .scene-drift {
+    position: absolute;
+    inset: -6vmax;
+    transform: translate3d(var(--dx), var(--dy), 0);
+    will-change: transform;
+  }
+  .scene-disc {
+    position: absolute;
+    width: 42vmin;
+    height: 42vmin;
+    right: 19vw;
+    top: 40vh;
+    border-radius: 50%;
+    background: #7d1017;
+  }
+  .scene-disc::after {
+    content: "";
+    position: absolute;
+    inset: 9%;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.35);
+  }
+  .scene-word {
+    position: absolute;
+    right: -2vw;
+    bottom: -3vh;
+    font-size: 32vw;
+    font-weight: 700;
+    line-height: .8;
+    letter-spacing: -.04em;
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(255,255,255,.16);
+    user-select: none;
+  }
+  .scene-line {
+    position: absolute;
+    left: -10vw;
+    top: 84vh;
+    width: 120vw;
+    height: 1px;
+    background: rgba(255,255,255,.22);
+    transform: rotate(-7deg);
+    transform-origin: left center;
+  }
+  .scene-ring {
+    position: absolute;
+    width: 340px;
+    height: 340px;
+    right: 3vw;
+    top: -190px;
+    border-radius: 50%;
+    border: 1px solid rgba(255,255,255,.20);
+  }
+  .scene-line.red {
+    top: 87vh;
+    background: rgba(163,22,33,.85);
+  }
+
+  main {
+    position: relative;
+    z-index: 1;
+    max-width: 920px;
+    min-height: 100svh;
+    margin: 0 auto;
+    padding: 28px clamp(20px, 5vw, 48px) 32px;
+    display: flex;
+    flex-direction: column;
+  }
+  header {
+    position: sticky;
+    top: 20px;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .handle {
+    font-size: 17px;
+    font-weight: 650;
+    letter-spacing: -.01em;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .handle i {
+    display: inline-block;
+    width: 8px;
+    height: 8px;
+    margin-left: 7px;
+    border-radius: 50%;
+    background: var(--red);
+    vertical-align: 2px;
+  }
+  .where {
+    min-height: 44px;
+    padding: 10px 18px;
+    font-size: 13.5px;
+    color: var(--muted);
+    letter-spacing: .02em;
+  }
+  .where b { color: var(--ink); font-weight: 550; }
+
+  .core { margin-top: auto; padding-top: 18vh; }
+  h1 {
+    font-size: clamp(64px, 13vw, 128px);
+    font-weight: 700;
+    line-height: .95;
+    letter-spacing: -.045em;
+  }
+  .line {
+    margin-top: 14px;
+    font-size: clamp(17px, 2.6vw, 21px);
+    color: var(--muted);
+  }
+  .line em { font-style: normal; color: var(--ink); }
+
+  nav.links {
+    margin-top: 42px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .pill {
+    min-height: 52px;
+    padding: 14px 22px;
+    font-size: 15.5px;
+    font-weight: 550;
+    color: var(--ink);
+    text-decoration: none;
+  }
+  .pill .arr {
+    margin-left: 9px;
+    color: var(--muted);
+    font-weight: 400;
+    transition: color .18s ease, transform .18s ease;
+    display: inline-block;
+  }
+  .pill:hover .arr { color: #e5484d; transform: translate(2px, -2px); }
+
+  footer {
+    margin-top: auto;
+    padding-top: 56px;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .glass {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    background: rgba(255,255,255,.055);
+    backdrop-filter: blur(3px) saturate(1.6);
+    -webkit-backdrop-filter: blur(3px) saturate(1.6);
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,.22),
+      inset 0 -1px 0 rgba(255,255,255,.05),
+      inset 1px 0 0 rgba(255,255,255,.07),
+      0 14px 34px rgba(0,0,0,.42);
+    transition: transform .16s cubic-bezier(.34,1.56,.64,1);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .glass::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: inherit;
+    padding: 1px;
+    background: linear-gradient(155deg,
+      rgba(255,255,255,.65) 0%,
+      rgba(255,255,255,.14) 34%,
+      rgba(255,255,255,.03) 58%,
+      rgba(255,255,255,.30) 100%);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+  .glass::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    background: radial-gradient(120px 60px at var(--mx, 50%) var(--my, 0%),
+      rgba(255,255,255,.16), rgba(255,255,255,0) 70%);
+    opacity: 0;
+    transition: opacity .2s ease;
+    pointer-events: none;
+  }
+  .glass:hover::after, .glass:focus-visible::after { opacity: 1; }
+  .glass:active { transform: scale(.98); }
+  .glass:focus-visible {
+    outline: 2px solid #e5484d;
+    outline-offset: 3px;
+  }
+  .glass-label { position: relative; z-index: 4; }
+  .clone {
+    position: absolute;
+    inset: -30px;
+    z-index: 1;
+    display: none;
+    pointer-events: none;
+  }
+  .clone .scene {
+    position: absolute;
+    inset: auto;
+    width: 100vw;
+    height: 100vh;
+    height: 100dvh;
+  }
+  html.clone-mode .clone { display: block; }
+  html.clone-mode .glass {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  @media (max-width: 560px) {
+    .core { padding-top: 12vh; }
+    .scene-disc { right: -16vw; top: 38vh; width: 64vmin; height: 64vmin; }
+    .scene-word { font-size: 52vw; bottom: -4vh; }
+    footer { padding-top: 44px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .glass, .pill .arr, .glass::after { transition: none; }
+    .glass:active { transform: none; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .glass {
+      background: #17181a;
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+    }
+    .clone { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="scene" id="scene" aria-hidden="true">
+  <div class="scene-drift">
+    <div class="scene-ring"></div>
+    <div class="scene-disc"></div>
+    <div class="scene-line"></div>
+    <div class="scene-line red"></div>
+    <div class="scene-word">qxyn</div>
+  </div>
+</div>
+
+<main>
+  <header>
+    <a class="handle" href="./">qxyn<i aria-hidden="true"></i></a>
+    <span class="glass where" data-bevel="18" data-scale="18">
+      <span class="glass-label"><b>kepler-22b</b>&ensp;·&ensp;#zleexy</span>
+    </span>
+  </header>
+
+  <div class="core">
+    <h1>qxyn</h1>
+    <p class="line">live, laugh, <em>die.</em></p>
+
+    <nav class="links" aria-label="links">
+      <a class="glass pill" data-bevel="14" data-scale="15" href="https://github.com/qxyn">
+        <span class="glass-label">github<span class="arr" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="glass pill" data-bevel="14" data-scale="15" href="https://codeberg.org/qxyn">
+        <span class="glass-label">codeberg<span class="arr" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="glass pill" data-bevel="14" data-scale="15" href="https://vxtube.pages.dev">
+        <span class="glass-label">vxtube<span class="arr" aria-hidden="true">↗</span></span>
+      </a>
+      <a class="glass pill" data-bevel="14" data-scale="15" href="https://github.com/qxyn/xpire">
+        <span class="glass-label">xpire<span class="arr" aria-hidden="true">↗</span></span>
+      </a>
+    </nav>
+  </div>
+
+  <footer>
+    <span>qxyn.pages.dev</span>
+  </footer>
+</main>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs id="glass-defs"></defs>
+</svg>
+
+<script>
+(() => {
+  const PAD = 30;
+  const root = document.documentElement;
+  const scene = document.getElementById("scene");
+  const defs = document.getElementById("glass-defs");
+  const els = [...document.querySelectorAll(".glass")];
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  const brands = navigator.userAgentData?.brands?.map(b => b.brand).join(" ") || "";
+  const chromium = /Chromium/.test(brands) || /Chrome\/|Chromium\/|Edg\/|OPR\//.test(navigator.userAgent);
+  if (!chromium) root.classList.add("clone-mode");
+
+  const items = els.map((el, i) => {
+    const clone = document.createElement("span");
+    clone.className = "clone";
+    clone.setAttribute("aria-hidden", "true");
+    const copy = scene.cloneNode(true);
+    copy.removeAttribute("id");
+    clone.append(copy);
+    el.prepend(clone);
+    return { el, clone, copy, i, w: 0, h: 0 };
+  });
+
+  function mapURL(w, h, bevel) {
+    const c = document.createElement("canvas");
+    c.width = w; c.height = h;
+    const ctx = c.getContext("2d");
+    const img = ctx.createImageData(w, h);
+    const r = h / 2, cx0 = r, cx1 = Math.max(r, w - r), cy = r;
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        const px = x + .5, py = y + .5;
+        const qx = Math.min(Math.max(px, cx0), cx1);
+        let nx = px - qx, ny = py - cy;
+        const dist = Math.hypot(nx, ny);
+        const inside = r - dist;
+        let ox = 0, oy = 0;
+        if (inside > 0 && inside < bevel && dist > .001) {
+          nx /= dist; ny /= dist;
+          const t = inside / bevel;
+          const m = Math.pow(1 - t, 1.45);
+          ox = -nx * m;
+          oy = -ny * m;
+        }
+        const o = (y * w + x) * 4;
+        img.data[o]     = Math.round(128 + ox * 127);
+        img.data[o + 1] = Math.round(128 + oy * 127);
+        img.data[o + 2] = 128;
+        img.data[o + 3] = 255;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    return c.toDataURL();
+  }
+
+  function filter(id, href, x, y, w, h, scale) {
+    return `<filter id="${id}" filterUnits="userSpaceOnUse" x="${x - PAD}" y="${y - PAD}" width="${w + PAD * 2}" height="${h + PAD * 2}" color-interpolation-filters="sRGB">` +
+      `<feImage href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" result="map"/>` +
+      `<feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/>` +
+      `</filter>`;
+  }
+
+  function build(item) {
+    const rect = item.el.getBoundingClientRect();
+    const w = Math.max(2, Math.round(rect.width));
+    const h = Math.max(2, Math.round(rect.height));
+    if (w === item.w && h === item.h) return;
+    item.w = w; item.h = h;
+    const bevel = Math.min(+item.el.dataset.bevel || 14, h / 2 - 1);
+    const scale = +item.el.dataset.scale || 15;
+    const href = mapURL(w, h, bevel);
+    defs.querySelectorAll(`#bd-${item.i}, #cl-${item.i}`).forEach(f => f.remove());
+    defs.insertAdjacentHTML("beforeend",
+      filter(`bd-${item.i}`, href, 0, 0, w, h, scale) +
+      filter(`cl-${item.i}`, href, PAD, PAD, w, h, scale));
+    if (chromium) {
+      item.el.style.backdropFilter = `url(#bd-${item.i}) blur(1.5px) saturate(1.5)`;
+    } else {
+      item.clone.style.filter = `url(#cl-${item.i}) saturate(1.5) blur(1px)`;
+    }
+  }
+
+  let queued = false;
+  function place() {
+    queued = false;
+    for (const item of items) {
+      build(item);
+      if (!chromium) {
+        const rect = item.el.getBoundingClientRect();
+        item.copy.style.transform =
+          `translate(${-(rect.left - PAD)}px, ${-(rect.top - PAD)}px)`;
+      }
+    }
+  }
+  function queue() {
+    if (!queued) { queued = true; requestAnimationFrame(place); }
+  }
+
+  const ro = new ResizeObserver(queue);
+  items.forEach(item => ro.observe(item.el));
+  addEventListener("resize", queue);
+  addEventListener("scroll", queue, { passive: true });
+  place();
+
+  for (const { el } of items) {
+    el.addEventListener("pointermove", e => {
+      const r = el.getBoundingClientRect();
+      el.style.setProperty("--mx", ((e.clientX - r.left) / r.width * 100) + "%");
+      el.style.setProperty("--my", ((e.clientY - r.top) / r.height * 100) + "%");
+    });
+  }
+
+  if (!reduced.matches) {
+    const t0 = performance.now();
+    (function drift(now) {
+      const t = (now - t0) / 1000;
+      root.style.setProperty("--dx", (Math.sin(t * .26) * 16).toFixed(2) + "px");
+      root.style.setProperty("--dy", (Math.cos(t * .19) * 11).toFixed(2) + "px");
+      requestAnimationFrame(drift);
+    })(t0);
+  }
+})();
+</script>
+</body>
+</html>
