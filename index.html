@@ -49,15 +49,20 @@
   }
   .scene-words {
     position: absolute;
-    left: -3vw;
-    top: 43vh;
-    font-size: clamp(72px, 11vw, 150px);
+    left: calc(2vw + 6vmax);
+    top: calc(43vh + 6vmax);
+    font-size: min(11vw, 150px);
+    animation: words-drift 36s ease-in-out infinite alternate;
     font-weight: 700;
     line-height: .98;
     letter-spacing: -.03em;
     color: rgba(255,255,255,.11);
     white-space: nowrap;
     user-select: none;
+  }
+  @keyframes words-drift {
+    from { transform: translateX(1vw); }
+    to { transform: translateX(-1vw); }
   }
   .scene-figure {
     position: absolute;
@@ -175,10 +180,15 @@
 
   @media (max-width: 560px) {
     main { padding-top: 12vh; }
-    .scene-figure { right: -52vw; bottom: -10vh; height: 92vh; opacity: .9; }
+    @keyframes words-drift {
+    from { transform: translateX(1vw); }
+    to { transform: translateX(-1vw); }
+  }
+  .scene-figure { right: -52vw; bottom: -10vh; height: 92vh; opacity: .9; }
     .scene-words { top: 52vh; }
   }
   @media (prefers-reduced-motion: reduce) {
+    .scene-words { animation: none; }
     .glass, .pill .arr, .glass::after { transition: none; }
     .glass:active { transform: none; }
   }
@@ -281,10 +291,33 @@
   }
 
   function filter(id, href, x, y, w, h, scale) {
-    return `<filter id="${id}" filterUnits="userSpaceOnUse" x="${x - PAD}" y="${y - PAD}" width="${w + PAD * 2}" height="${h + PAD * 2}" color-interpolation-filters="sRGB">` +
-      `<feImage href="${href}" x="${x}" y="${y}" width="${w}" height="${h}" preserveAspectRatio="none" result="map"/>` +
-      `<feDisplacementMap in="SourceGraphic" in2="map" scale="${scale}" xChannelSelector="R" yChannelSelector="G"/>` +
-      `</filter>`;
+    const NS = "http://www.w3.org/2000/svg";
+    const f = document.createElementNS(NS, "filter");
+    f.setAttribute("id", id);
+    f.setAttribute("filterUnits", "userSpaceOnUse");
+    f.setAttribute("primitiveUnits", "userSpaceOnUse");
+    f.setAttribute("x", x - PAD);
+    f.setAttribute("y", y - PAD);
+    f.setAttribute("width", w + PAD * 2);
+    f.setAttribute("height", h + PAD * 2);
+    f.setAttribute("color-interpolation-filters", "sRGB");
+    const img = document.createElementNS(NS, "feImage");
+    img.setAttribute("href", href);
+    img.setAttributeNS("http://www.w3.org/1999/xlink", "xlink:href", href);
+    img.setAttribute("x", x);
+    img.setAttribute("y", y);
+    img.setAttribute("width", w);
+    img.setAttribute("height", h);
+    img.setAttribute("preserveAspectRatio", "none");
+    img.setAttribute("result", "map");
+    const disp = document.createElementNS(NS, "feDisplacementMap");
+    disp.setAttribute("in", "SourceGraphic");
+    disp.setAttribute("in2", "map");
+    disp.setAttribute("scale", scale);
+    disp.setAttribute("xChannelSelector", "R");
+    disp.setAttribute("yChannelSelector", "G");
+    f.append(img, disp);
+    return f;
   }
 
   function build(item) {
@@ -297,8 +330,8 @@
     const scale = +item.el.dataset.scale || 15;
     const href = mapURL(w, h, bevel);
     defs.querySelectorAll(`#bd-${item.i}, #cl-${item.i}`).forEach(f => f.remove());
-    defs.insertAdjacentHTML("beforeend",
-      filter(`bd-${item.i}`, href, 0, 0, w, h, scale) +
+    defs.append(
+      filter(`bd-${item.i}`, href, 0, 0, w, h, scale),
       filter(`cl-${item.i}`, href, PAD, PAD, w, h, scale));
     if (chromium) {
       item.el.style.backdropFilter = `url(#bd-${item.i}) blur(1.5px) saturate(1.5)`;
@@ -311,12 +344,12 @@
   function place() {
     queued = false;
     for (const item of items) {
-      build(item);
       if (!chromium) {
         const rect = item.el.getBoundingClientRect();
         item.copy.style.transform =
           `translate(${-(rect.left - PAD)}px, ${-(rect.top - PAD)}px)`;
       }
+      try { build(item); } catch (e) { item.w = 0; item.h = 0; }
     }
   }
   function queue() {
@@ -341,7 +374,7 @@
     const t0 = performance.now();
     (function drift(now) {
       const t = (now - t0) / 1000;
-      root.style.setProperty("--dx", (Math.sin(t * .26) * 16).toFixed(2) + "px");
+      root.style.setProperty("--dx", (Math.sin(t * .26) * 8).toFixed(2) + "px");
       root.style.setProperty("--dy", (Math.cos(t * .19) * 11).toFixed(2) + "px");
       requestAnimationFrame(drift);
     })(t0);
